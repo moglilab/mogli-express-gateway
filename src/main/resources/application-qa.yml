@@ -1,0 +1,36 @@
+spring:
+  config:
+    activate:
+      on-profile: qa
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: intracity-service
+            uri: ${GATEWAY_INTRACITY_BASE_URL_QA:${GATEWAY_INTRACITY_BASE_URL:https://mexpress-mogli-express-enterprise.moglilabs.com}}
+            predicates:
+              - Path=/intracity/**
+            filters:
+              - StripPrefix=1
+              - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+          - id: intercity-service
+            uri: ${GATEWAY_INTERCITY_BASE_URL_QA:${GATEWAY_INTERCITY_BASE_URL:https://mogliexpress-intercity-ftl.moglilabs.com}}
+            predicates:
+              - Path=/intercity/**
+            filters:
+              - StripPrefix=1
+              - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+gateway:
+  services:
+    intracity:
+      base-url: ${GATEWAY_INTRACITY_BASE_URL_QA:${GATEWAY_INTRACITY_BASE_URL:https://mexpress-mogli-express-enterprise.moglilabs.com}}
+    intercity:
+      base-url: ${GATEWAY_INTERCITY_BASE_URL_QA:${GATEWAY_INTERCITY_BASE_URL:https://mogliexpress-intercity-ftl.moglilabs.com}}
+
+logging:
+  file:
+    name: ${GATEWAY_LOG_FILE:/var/log/moglix/mexpress/qa/mogli-express-gateway/mogli-express-gateway.log}
+  level:
+    root: INFO
+    com.moglix.gateway: INFO

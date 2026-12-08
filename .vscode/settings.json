@@ -1,0 +1,19 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.debug.settings.onBuildFailureProceed": true,
+    "terminal.integrated.env.linux": {
+        "JAVA_HOME": "/home/moglix/.sdkman/candidates/java/21-tem",
+        "PATH": "/home/moglix/.sdkman/candidates/java/21-tem/bin:${env:PATH}"
+    },
+    "maven.terminal.customEnv": [
+        {
+            "environmentVariable": "JAVA_HOME",
+            "value": "/home/moglix/.sdkman/candidates/java/21-tem"
+        },
+        {
+            "environmentVariable": "PATH",
+            "value": "/home/moglix/.sdkman/candidates/java/21-tem/bin:${env:PATH}"
+        }
+    ]
+}

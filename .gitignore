@@ -1,0 +1,6 @@
+/target/
+.idea/vcs.xml
+.claude/agents
+.claude/commands
+prod.env
+.env
