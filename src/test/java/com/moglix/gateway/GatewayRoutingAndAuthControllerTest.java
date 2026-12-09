@@ -6,7 +6,6 @@ import com.moglix.gateway.auth.service.GatewayAuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -122,5 +121,20 @@ class GatewayRoutingAndAuthControllerTest {
                 .andExpect(jsonPath("$.data.availableProjects[0]").value("INTRACITY"))
                 .andExpect(jsonPath("$.data.sessions.INTRACITY.accessToken").value("intra-jwt"))
                 .andExpect(jsonPath("$.data.sessions.INTERCITY.accessToken").value("inter-jwt"));
+    }
+
+    @Test
+    void shouldRespond200OnPingAliasesAnd404OnUnknownRoutes() throws Exception {
+        mockMvc.perform(get("/gateway/api/v1/system/ping"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data").value("pong"));
+
+        mockMvc.perform(get("/system/ping"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data").value("pong"));
+
+        mockMvc.perform(get("/favicon.ico"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
     }
 }
